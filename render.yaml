@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: stablecoin-tg-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -u server.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        value: "@oya_depeg_alert"
+      - key: POLL_INTERVAL_SECONDS
+        value: "60"
+      - key: WARN_THRESHOLD_PCT
+        value: "0.5"
+      - key: CRITICAL_THRESHOLD_PCT
+        value: "1.0"
+      - key: RECOVERY_THRESHOLD_PCT
+        value: "0.35"
+      - key: CONFIRMATION_CHECKS
+        value: "2"
+      - key: ALERT_COOLDOWN_MINUTES
+        value: "60"
+      - key: MIN_SOURCES_REQUIRED
+        value: "2"
+      - key: SEND_STARTUP_SUMMARY
+        value: "true"
